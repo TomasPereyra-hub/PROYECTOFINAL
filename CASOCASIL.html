@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caso 01 — Gabriel Eduardo Casil · Evaluación de Proyectos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--surface:#111;--card:#181818;--card2:#1E1E1E;
+  --border:#232323;--border2:#2E2E2E;
+  --text:#E8E4DC;--muted:#707070;--muted2:#282828;
+  --lime:#CAFF33;--lime2:#A8D428;
+  --red:#FF3C2F;--amber:#BA7517;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.6;scroll-behavior:smooth}
+
+/* NAV */
+nav{position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:200;
+  background:rgba(12,12,12,0.94);backdrop-filter:blur(16px);
+  border:0.5px solid var(--border2);border-radius:50px;
+  display:flex;align-items:center;gap:0;padding:0.35rem 0.35rem 0.35rem 1.2rem;
+  white-space:nowrap;max-width:96vw}
+.nav-case{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-right:0.8rem}
+.nav-links{display:flex;gap:0.1rem;overflow-x:auto}
+.nav-links a{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);text-decoration:none;padding:0.35rem 0.7rem;border-radius:50px;transition:all 0.12s;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--lime);background:rgba(202,255,51,0.08)}
+.nav-badge{background:var(--lime);color:#080808;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;padding:0.35rem 0.85rem;border-radius:50px;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap}
+
+/* SLIDES */
+.slide{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 6% 5rem;position:relative;overflow:hidden}
+.slide+.slide{border-top:0.5px solid var(--border)}
+
+/* ─── SLIDE 1 — PORTADA ─── */
+#s1{background:var(--bg)}
+.s1-bg-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(140px,22vw,260px);line-height:1;color:var(--muted2);position:absolute;right:-2%;bottom:-8%;letter-spacing:-0.02em;user-select:none;pointer-events:none}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:28px;height:2px;background:var(--lime);border-radius:1px}
+.s1-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);line-height:0.88;color:var(--text);letter-spacing:0.01em;margin-bottom:0.5rem}
+.s1-title em{color:var(--lime);font-style:normal}
+.s1-role{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-bottom:2.5rem;letter-spacing:0.04em}
+.tags{display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:4px 12px;border-radius:50px;border:0.5px solid var(--border2);color:var(--muted)}
+.tag-lime{background:var(--lime);color:#080808;border-color:var(--lime);font-weight:600}
+.team-row{display:flex;gap:0.45rem;flex-wrap:wrap}
+.member{background:var(--card);border:0.5px solid var(--border2);border-radius:50px;padding:0.3rem 0.85rem;font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+.member span{color:var(--lime);margin-right:4px;font-weight:600}
+
+/* ─── SHARED COMPONENTS ─── */
+.slide-label{display:flex;align-items:center;gap:0.6rem;margin-bottom:1.75rem}
+.s-num{background:var(--lime);color:#080808;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:3px 9px;border-radius:50px;letter-spacing:0.1em;text-transform:uppercase}
+.s-code{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
+.slide-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);color:var(--text);margin-bottom:1.75rem;letter-spacing:0.02em;line-height:1}
+
+.card{background:var(--card);border:0.5px solid var(--border2);border-radius:14px;padding:1.25rem}
+.card-accent{position:relative;overflow:hidden}
+.card-accent::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lime)}
+.card-label{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.card-val{font-size:13px;color:var(--text);font-weight:500;line-height:1.4}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
+.grid-2-3{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+.quote{background:var(--card);border:0.5px solid var(--border2);border-radius:12px;padding:1.2rem 1.4rem;display:flex;gap:0.75rem;align-items:flex-start}
+.quote-bar{width:3px;background:var(--lime);border-radius:2px;flex-shrink:0;align-self:stretch;min-height:20px}
+.quote-text{font-size:13px;color:var(--text);line-height:1.7;font-style:italic}
+.quote-cite{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:0.4rem;display:block;letter-spacing:0.04em}
+
+/* ─── SLIDE 2 — PERFIL ─── */
+#s2{background:var(--surface)}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#080808;flex-shrink:0}
+
+/* ─── SLIDE 3 — SITUACION ─── */
+#s3{background:var(--bg)}
+
+/* ─── SLIDE 4 — DIAGNOSTICO ─── */
+#s4{background:var(--surface)}
+.diag-header{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:0.75rem}
+.dh-red{background:rgba(255,60,47,0.1);color:var(--red);border:0.5px solid rgba(255,60,47,0.25)}
+.dh-lime{background:rgba(202,255,51,0.08);color:var(--lime);border:0.5px solid rgba(202,255,51,0.2)}
+.diag-row{background:var(--card);border:0.5px solid var(--border2);border-radius:9px;padding:0.7rem 0.9rem;margin-bottom:0.4rem;font-size:12px;color:var(--text);display:flex;gap:0.5rem;align-items:flex-start;line-height:1.5}
+.diag-row::before{content:'';width:3px;min-height:14px;border-radius:2px;flex-shrink:0;margin-top:2px}
+.dr-red::before{background:var(--red)}
+.dr-lime::before{background:var(--lime)}
+
+/* ─── SLIDE 5 — RF ─── */
+#s5{background:var(--bg)}
+.rf-table{width:100%;border-collapse:collapse}
+.rf-table thead tr{background:var(--card2)}
+.rf-table th{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:0.65rem 0.75rem;text-align:left;border-bottom:0.5px solid var(--border2)}
+.rf-table td{padding:0.7rem 0.75rem;font-size:12px;color:var(--text);border-bottom:0.5px solid var(--border);vertical-align:top;line-height:1.5}
+.rf-table tr:last-child td{border-bottom:none}
+.rf-table tr:hover td{background:rgba(202,255,51,0.02)}
+.badge-id{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:rgba(202,255,51,0.1);color:var(--lime)}
+.badge-alta{background:rgba(255,60,47,0.1);color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;padding:2px 7px;border-radius:4px}
+.badge-media{background:rgba(186,117,23,0.15);color:var(--amber);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;padding:2px 7px;border-radius:4px}
+
+/* ─── SLIDE 6 — RNF + ALCANCE ─── */
+#s6{background:var(--surface)}
+.rnf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-bottom:1.5rem}
+.rnf{background:var(--card);border:0.5px solid var(--border2);border-radius:11px;padding:0.9rem;transition:border-color 0.15s}
+.rnf:hover{border-color:var(--lime)}
+.rnf-id{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--lime);font-weight:700;letter-spacing:0.1em;margin-bottom:4px}
+.rnf-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px}
+.rnf-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.alcance-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.alcance-box{background:var(--card);border:0.5px solid var(--border2);border-radius:11px;padding:1rem 1.1rem}
+.alcance-title{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem}
+.at-si{color:#4ADE80}
+.at-no{color:var(--red)}
+.alcance-item{font-size:12px;color:var(--text);margin-bottom:0.35rem;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.ai-si::before{content:'→';color:#4ADE80;flex-shrink:0}
+.ai-no::before{content:'✗';color:var(--red);flex-shrink:0}
+
+/* ─── SLIDE 7 — OKRs ─── */
+#s7{background:var(--bg)}
+.okr{background:var(--card);border:0.5px solid var(--border2);border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:0.6rem}
+.okr-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.6rem}
+.okr-title::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--lime);flex-shrink:0}
+.okr-krs{display:flex;flex-direction:column;gap:0.25rem;padding-left:1.25rem}
+.okr-kr{font-size:11px;color:var(--muted);line-height:1.5;display:flex;gap:6px}
+.okr-kr::before{content:'·';color:var(--lime);flex-shrink:0}
+
+/* ─── SLIDE 8 — TECH STACK ─── */
+#s8{background:var(--surface)}
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.65rem;margin-bottom:1.5rem}
+.stack-card{background:var(--card);border:0.5px solid var(--border2);border-radius:12px;padding:1rem;transition:border-color 0.15s}
+.stack-card:hover{border-color:var(--lime)}
+.stack-layer{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--lime);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:5px}
+.stack-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.stack-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.65rem}
+.arch-card{background:var(--card);border:0.5px solid var(--border2);border-radius:11px;padding:0.9rem}
+.arch-q{font-size:12px;font-weight:500;color:var(--text);margin-bottom:0.35rem}
+.arch-a{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ─── SLIDE 9 — ROLES ─── */
+#s9{background:var(--bg)}
+.roles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
+.rol-card{background:var(--card);border:0.5px solid var(--border2);border-radius:14px;padding:1.25rem;text-align:center}
+.rol-av{width:52px;height:52px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#080808;margin:0 auto 0.75rem}
+.rol-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:0.25rem}
+.rol-title{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--lime);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem}
+.rol-desc{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ─── SLIDE 10 — CRONOGRAMA ─── */
+#s10{background:var(--surface)}
+.crono-table{width:100%;border-collapse:collapse}
+.crono-table th{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;padding:0.5rem 0.6rem;text-align:center;border-bottom:0.5px solid var(--border2)}
+.crono-table th:first-child{text-align:left}
+.crono-table td{padding:0.55rem 0.6rem;font-size:11px;color:var(--text);border-bottom:0.5px solid var(--border);text-align:center}
+.crono-table td:first-child{text-align:left;font-weight:500;font-size:12px}
+.crono-table tr:hover td{background:rgba(202,255,51,0.02)}
+.dot-done{background:var(--lime);color:#080808;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px}
+.dot-here{background:rgba(202,255,51,0.15);color:var(--lime);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;border:0.5px solid rgba(202,255,51,0.3)}
+.dot-pend{color:var(--muted2);font-family:'IBM Plex Mono',monospace;font-size:9px}
+
+/* ─── SLIDE 11 — PROXIMOS HITOS ─── */
+#s11{background:var(--bg)}
+.hitos-list{display:flex;flex-direction:column;gap:0.6rem}
+.hito{background:var(--card);border:0.5px solid var(--border2);border-radius:12px;padding:1.1rem 1.25rem;display:grid;grid-template-columns:140px 1fr;gap:1.25rem;align-items:start}
+.hito-when{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:var(--lime);letter-spacing:0.06em;text-transform:uppercase;line-height:1.4}
+.hito-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:0.25rem}
+.hito-desc{font-size:11px;color:var(--muted);line-height:1.55}
+
+/* ─── SLIDE 12 — CIERRE ─── */
+#s12{background:var(--bg);padding-bottom:0;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end}
+.cierre-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:65vh}
+.cierre-left{background:var(--lime);padding:3.5rem;display:flex;flex-direction:column;justify-content:space-between;border-radius:18px 0 0 0}
+.cl-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,12vw,140px);line-height:1;color:rgba(0,0,0,0.1)}
+.cl-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(0,0,0,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem}
+.cl-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#080808;line-height:1;margin-bottom:0.25rem}
+.cl-sub{font-size:12px;color:rgba(0,0,0,0.5)}
+.cierre-right{background:var(--card);padding:3.5rem;display:flex;flex-direction:column;justify-content:space-between;border-radius:0 18px 0 0}
+.cr-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);color:var(--text);line-height:1;margin-bottom:0.75rem}
+.cr-inst{font-size:12px;color:var(--muted);margin-bottom:1.5rem}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-case">Caso 01</span>
+  <div class="nav-links">
+    <a href="#s1">Portada</a>
+    <a href="#s2">Perfil</a>
+    <a href="#s3">Situación</a>
+    <a href="#s4">Diagnóstico</a>
+    <a href="#s5">RF</a>
+    <a href="#s6">RNF</a>
+    <a href="#s7">OKRs</a>
+    <a href="#s8">Tech</a>
+    <a href="#s9">Equipo</a>
+    <a href="#s10">Cronograma</a>
+    <a href="#s11">Hitos</a>
+  </div>
+  <span class="nav-badge">Contable · IA</span>
+</nav>
+
+<!-- ══ SLIDE 1 — PORTADA ══ -->
+<section class="slide" id="s1">
+  <div class="s1-bg-num">01</div>
+  <div class="eyebrow">Evaluación de Proyectos · Instituto Leonardo Murialdo · 2026 · Primera presentación</div>
+  <h1 class="s1-title">Gabriel<br><em>Eduardo</em><br>Casil</h1>
+  <p class="s1-role">Titular · Estudio Contable · Tres de Febrero, Buenos Aires · +30 años de trayectoria</p>
+  <div class="tags">
+    <span class="tag tag-lime">Caso 01</span>
+    <span class="tag">Estudio Contable</span>
+    <span class="tag">PyMEs</span>
+    <span class="tag">IA + Automatización</span>
+    <span class="tag">Integración Bancaria</span>
+    <span class="tag">App Móvil</span>
+  </div>
+  <div class="team-row">
+    <span class="member"><span>01</span>Di Menna, Máximo</span>
+    <span class="member"><span>02</span>Ippolito, Gonzalo</span>
+    <span class="member"><span>03</span>Loureiro, Valentín</span>
+    <span class="member"><span>04</span>Pereyra, Tomás</span>
+  </div>
+</section>
+
+<!-- ══ SLIDE 2 — PERFIL ══ -->
+<section class="slide" id="s2">
+  <div class="slide-label"><span class="s-num">E01</span><span class="s-code">01 / 11 · Perfil del cliente</span></div>
+  <h2 class="slide-h">¿Quién es Gabriel?</h2>
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start">
+    <div class="avatar">GC</div>
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--text);line-height:1;margin-bottom:0.25rem">Gabriel Eduardo Casil</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:1.25rem">Titular · Estudio Contable · Tres de Febrero · más de 30 años de trayectoria</div>
+      <div class="grid-3">
+        <div class="card card-accent"><div class="card-label">Equipo</div><div class="card-val">4 personas activas + externos</div></div>
+        <div class="card card-accent"><div class="card-label">Clientes</div><div class="card-val">Exclusivamente PyMEs (0–200 empleados)</div></div>
+        <div class="card card-accent"><div class="card-label">Especialidad</div><div class="card-val">Contable · Impositivo · Previsional · Notarial</div></div>
+        <div class="card card-accent"><div class="card-label">Sistema actual</div><div class="card-val">Bergerman + Onvio + ARCA</div></div>
+        <div class="card card-accent"><div class="card-label">Canales doc.</div><div class="card-val">Mail · WhatsApp · Papel</div></div>
+        <div class="card card-accent"><div class="card-label">Backup</div><div class="card-val">OneDrive + archivos en red local</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem">Instrumentos de relevamiento</div>
+    <div class="grid-2">
+      <div class="card"><div style="font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px">Entrevista estructurada</div><div style="font-size:11px;color:var(--muted)">Preguntas abiertas · Bloques temáticos · ✓ Realizada con Gabriel Casil y equipo</div></div>
+      <div class="card"><div style="font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px">Documento RTF de entrevista</div><div style="font-size:11px;color:var(--muted)">Transcripción completa de la entrevista · ✓ Analizada y procesada por el equipo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 3 — SITUACION ACTUAL ══ -->
+<section class="slide" id="s3">
+  <div class="slide-label"><span class="s-num">E01</span><span class="s-code">02 / 11 · Situación actual</span></div>
+  <h2 class="slide-h">Problemas detectados en el estudio</h2>
+  <div class="grid-2" style="gap:0.7rem;margin-bottom:1rem">
+    <div class="card" style="display:flex;gap:0.75rem;align-items:flex-start">
+      <span style="font-size:20px;flex-shrink:0">📋</span>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px">Planilla Excel manual de vencimientos</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.6">Una persona ingresa a cada sitio de organismos, extrae fechas y las vuelca manualmente. Sin alertas automáticas — el equipo consulta la planilla activo todos los días.</div>
+        <div class="quote" style="margin-top:0.6rem"><div class="quote-bar"></div><div><div class="quote-text" style="font-size:11px">"Este sistema de la planilla nos sirve, pero no nos envía alertas y como que nosotros tenemos que ir siempre sobre esa planilla a mirar."</div><span class="quote-cite">— Carolina, equipo del estudio</span></div></div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;gap:0.75rem;align-items:flex-start">
+      <span style="font-size:20px;flex-shrink:0">🏦</span>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px">Extractos bancarios imputados a mano</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.6">Reciben los extractos de cada cliente PyME y los procesan manualmente. Es el proceso que más tiempo consume del estudio por mes. Sin integración con el sistema contable.</div>
+        <div class="quote" style="margin-top:0.6rem"><div class="quote-bar"></div><div><div class="quote-text" style="font-size:11px">"Nosotros hoy recibimos esa información de los extractos, lo volcamos, lo pasamos... usamos mucho tiempo de nuestro estudio en eso."</div><span class="quote-cite">— Gabriel Eduardo Casil</span></div></div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;gap:0.75rem;align-items:flex-start">
+      <span style="font-size:20px;flex-shrink:0">👥</span>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px">Novedades de sueldos en Excel básico</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.6">Los clientes envían inasistencias y novedades del personal en Excel o por mail. Múltiples planillas abiertas con control manual persona por persona antes de subir a Onvio.</div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;gap:0.75rem;align-items:flex-start">
+      <span style="font-size:20px;flex-shrink:0">📱</span>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px">Documentación por 3 canales distintos</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.6">Mail compartido del estudio, WhatsApp individual y Google Drive desorganizado de clientes. Sin repositorio central. Los extractos bancarios hay que perseguirlos todos los meses.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 4 — DIAGNOSTICO ══ -->
+<section class="slide" id="s4">
+  <div class="slide-label"><span class="s-num">E01</span><span class="s-code">03 / 11 · Diagnóstico</span></div>
+  <h2 class="slide-h">Síntomas vs. causas raíz</h2>
+  <div class="grid-2-3">
+    <div>
+      <div class="diag-header dh-red">Síntomas (lo que dicen)</div>
+      <div class="diag-row dr-red">Pérdida de tiempo en carga manual de extractos bancarios</div>
+      <div class="diag-row dr-red">Sin alertas de vencimientos — planilla consultada activo</div>
+      <div class="diag-row dr-red">Novedades de sueldos llegan tarde por múltiples canales</div>
+      <div class="diag-row dr-red">Documentación de clientes dispersa en 3 plataformas</div>
+      <div class="diag-row dr-red">Carpetas crediticias para bancos se arman buscando en varios sitios</div>
+    </div>
+    <div>
+      <div class="diag-header dh-lime">Causas raíz (la razón real)</div>
+      <div class="diag-row dr-lime">No existe integración bancaria automática con el sistema contable</div>
+      <div class="diag-row dr-lime">La planilla de vencimientos es estática y no genera notificaciones</div>
+      <div class="diag-row dr-lime">Sin sistema centralizado de recepción de documentación de clientes</div>
+      <div class="diag-row dr-lime">Las novedades de RRHH no tienen un canal digital estandarizado</div>
+      <div class="diag-row dr-lime">Bergerman + Onvio no genera informes financieros en tiempo real para los clientes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 5 — RF ══ -->
+<section class="slide" id="s5">
+  <div class="slide-label"><span class="s-num">E03</span><span class="s-code">04 / 11 · Requerimientos funcionales</span></div>
+  <h2 class="slide-h">Requerimientos Funcionales (RF)</h2>
+  <table class="rf-table">
+    <thead>
+      <tr>
+        <th style="width:60px">ID</th>
+        <th style="width:60px">Prio.</th>
+        <th>Descripción</th>
+        <th>Origen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="badge-id">RF01</span></td><td><span class="badge-alta">Alta</span></td><td>Integración bancaria automática — los extractos de clientes se procesan e imputan automáticamente al sistema contable sin intervención manual</td><td>Entrevista · cuello de botella principal</td></tr>
+      <tr><td><span class="badge-id">RF02</span></td><td><span class="badge-alta">Alta</span></td><td>Alertas automáticas de vencimientos impositivos — notificación anticipada configurable, visible al ingresar al sistema</td><td>Planilla Excel actual sin alertas</td></tr>
+      <tr><td><span class="badge-id">RF03</span></td><td><span class="badge-alta">Alta</span></td><td>Módulo de carga de documentación centralizado — los clientes suben documentos desde la app móvil o web, reemplazando mail/WhatsApp/papel</td><td>3 canales desorganizados</td></tr>
+      <tr><td><span class="badge-id">RF04</span></td><td><span class="badge-alta">Alta</span></td><td>Liquidación de sueldos con carga digital de novedades — los clientes informan inasistencias y novedades desde la app, sin Excel ni mail</td><td>Proceso más manual del estudio</td></tr>
+      <tr><td><span class="badge-id">RF05</span></td><td><span class="badge-alta">Alta</span></td><td>4 perfiles con permisos diferenciados: Administrador estudio · Contador · Cliente PyME · Solo lectura</td><td>Múltiples usuarios con distintos accesos</td></tr>
+      <tr><td><span class="badge-id">RF06</span></td><td><span class="badge-media">Media</span></td><td>Dashboard unificado con estado de vencimientos, stock documental y alertas activas al iniciar sesión</td><td>Necesidad de visión global en tiempo real</td></tr>
+      <tr><td><span class="badge-id">RF07</span></td><td><span class="badge-media">Media</span></td><td>App móvil para clientes PyME — facturación, cobros, pagos, documentación y estado contable desde el celular</td><td>Visión del sistema expresada por Casil</td></tr>
+      <tr><td><span class="badge-id">RF08</span></td><td><span class="badge-media">Media</span></td><td>IA para procesar extractos bancarios — lectura automática del PDF/texto del extracto y generación de asientos contables propuestos</td><td>"Queremos que nos traiga la info directamente imputada"</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ SLIDE 6 — RNF + ALCANCE ══ -->
+<section class="slide" id="s6">
+  <div class="slide-label"><span class="s-num">E03</span><span class="s-code">05 / 11 · RNF y alcance</span></div>
+  <h2 class="slide-h">Requerimientos No Funcionales y Alcance</h2>
+  <div class="rnf-grid">
+    <div class="rnf"><div class="rnf-id">RNF-01</div><div class="rnf-title">Diseño Responsive · Mobile-First</div><div class="rnf-desc">Flujos críticos utilizables en celular para operarios y clientes PyME</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-02</div><div class="rnf-title">Interfaz simple · curva de aprendizaje ≤ 30 min</div><div class="rnf-desc">Clientes PyME no son técnicos — la app debe ser intuitiva sin capacitación</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-03</div><div class="rnf-title">Seguridad y confidencialidad de datos</div><div class="rnf-desc">Datos impositivos y financieros de PyMEs — cifrado en tránsito y en reposo</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-04</div><div class="rnf-title">Roles en servidor · no solo en frontend</div><div class="rnf-desc">Los permisos se validan en backend — no pueden ser saltados desde el cliente</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-05</div><div class="rnf-title">Backup automático diario</div><div class="rnf-desc">Datos contables críticos — respaldo automático con retención de 7 días</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-06</div><div class="rnf-title">Escalabilidad · multi-empresa</div><div class="rnf-desc">El sistema debe crecer con el estudio: más clientes PyME, más usuarios, más módulos</div></div>
+  </div>
+  <div class="alcance-grid">
+    <div class="alcance-box">
+      <div class="alcance-title at-si">✓ El sistema SÍ hará</div>
+      <div class="alcance-item ai-si">Integración bancaria automática con el sistema contable</div>
+      <div class="alcance-item ai-si">Alertas de vencimientos impositivos configurables</div>
+      <div class="alcance-item ai-si">Módulo de documentación centralizado para clientes</div>
+      <div class="alcance-item ai-si">Liquidación de sueldos con novedades digitales</div>
+      <div class="alcance-item ai-si">App móvil para clientes PyME (facturación, cobros, docs)</div>
+      <div class="alcance-item ai-si">4 perfiles con permisos diferenciados</div>
+    </div>
+    <div class="alcance-box">
+      <div class="alcance-title at-no">✗ El sistema NO hará</div>
+      <div class="alcance-item ai-no">Reemplazar Bergerman ni Onvio — se integra con ellos</div>
+      <div class="alcance-item ai-no">Reemplazar ARCA — los organismos provinciales siguen siendo externos</div>
+      <div class="alcance-item ai-no">Integración con AFIP/ARCA directa — acceso vía Intranet permanece igual</div>
+      <div class="alcance-item ai-no">Firma digital de balances y escrituras notariales</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 7 — OKRs ══ -->
+<section class="slide" id="s7">
+  <div class="slide-label"><span class="s-num">E01–E03</span><span class="s-code">06 / 11 · OKRs del proyecto</span></div>
+  <h2 class="slide-h">Metas medibles</h2>
+  <div class="okr">
+    <div class="okr-title">Obj 1 — Eliminar la carga manual de extractos bancarios</div>
+    <div class="okr-krs">
+      <div class="okr-kr">Pasar de 0% a 100% de extractos procesados automáticamente desde el día 1 de uso</div>
+      <div class="okr-kr">Reducir el tiempo dedicado a imputación bancaria en ≥ 80% dentro de los primeros 60 días</div>
+    </div>
+  </div>
+  <div class="okr">
+    <div class="okr-title">Obj 2 — Cero vencimientos perdidos</div>
+    <div class="okr-krs">
+      <div class="okr-kr">0 incidentes de vencimiento impositivo no alertado durante el período de prueba</div>
+      <div class="okr-kr">El equipo deja de consultar la planilla Excel manualmente — las alertas llegan solas</div>
+    </div>
+  </div>
+  <div class="okr">
+    <div class="okr-title">Obj 3 — Documentación centralizada y sin papel</div>
+    <div class="okr-krs">
+      <div class="okr-kr">100% de los clientes PyME cargando documentación por el sistema (no por mail/WhatsApp)</div>
+      <div class="okr-kr">Tiempo de búsqueda de documentos reducido en ≥ 70%</div>
+    </div>
+  </div>
+  <div class="okr">
+    <div class="okr-title">Obj 4 — Dar visibilidad real a los clientes PyME</div>
+    <div class="okr-krs">
+      <div class="okr-kr">El cliente consulta el estado de su empresa desde la app sin llamar al estudio</div>
+      <div class="okr-kr">"Queremos que ya haya algo que nos pueda traer la información directamente imputada... con eso ganaríamos mucho tiempo." — Casil</div>
+    </div>
+  </div>
+  <div class="okr">
+    <div class="okr-title">Obj 5 — Sistema adoptado por todo el equipo del estudio y sus clientes</div>
+    <div class="okr-krs">
+      <div class="okr-kr">100% del equipo del estudio completa flujos críticos sin asistencia en la primera sesión</div>
+      <div class="okr-kr">≥ 80% de los clientes PyME activos usando la app en los primeros 90 días</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 8 — TECH STACK ══ -->
+<section class="slide" id="s8">
+  <div class="slide-label"><span class="s-num">E02</span><span class="s-code">07 / 11 · Factibilidad técnica</span></div>
+  <h2 class="slide-h">Tech Stack del proyecto</h2>
+    <div class="stack-grid">
+    <div class="stack-card"><div class="stack-layer">Frontend</div><div class="stack-name">HTML5 + CSS3 + Bootstrap 5</div><div class="stack-desc">Responsive · Mobile-First · Compatible con todos los navegadores · Free / OSS</div></div>
+    <div class="stack-card"><div class="stack-layer">Backend</div><div class="stack-name">PHP 8 + Laravel 11</div><div class="stack-desc">Framework MVC maduro · Eloquent ORM · Blade templates · Autenticación incluida · Fácil de aprender y documentar</div></div>
+    <div class="stack-card"><div class="stack-layer">Base de datos</div><div class="stack-name">MySQL · dev con XAMPP</div><div class="stack-desc">Modelo relacional: Clientes → Documentos → Vencimientos → Movimientos · PHPMyAdmin incluido en XAMPP</div></div>
+    <div class="stack-card"><div class="stack-layer">IA / Extractos</div><div class="stack-name">OpenAI API (GPT-4o)</div><div class="stack-desc">Procesamiento de texto de extractos bancarios · generación de asientos contables propuestos · integración vía HTTP desde Laravel</div></div>
+    <div class="stack-card"><div class="stack-layer">Exportación</div><div class="stack-name">Laravel Excel (Maatwebsite)</div><div class="stack-desc">Genera archivos .xlsx con reportes contables, liquidaciones y estados de cuenta · Free / OSS</div></div>
+    <div class="stack-card"><div class="stack-layer">Autenticación</div><div class="stack-name">Laravel Breeze / Sanctum</div><div class="stack-desc">Sistema de login y permisos incluido en Laravel · Roles y sesiones seguras sin librerías extra</div></div>
+    <div class="stack-card"><div class="stack-layer">Backup</div><div class="stack-name">Spatie Laravel Backup</div><div class="stack-desc">Backup automático diario de base de datos · almacenamiento en Google Drive · últimos 7 días disponibles · Free / OSS</div></div>
+    <div class="stack-card"><div class="stack-layer">Dev local</div><div class="stack-name">XAMPP + Composer</div><div class="stack-desc">Apache + MySQL + PHP · Composer gestiona los paquetes · entorno de desarrollo completo y sin costo</div></div>
+    <div class="stack-card"><div class="stack-layer">Repositorio</div><div class="stack-name">GitHub</div><div class="stack-desc">Control de versiones · historial de cambios · trabajo en equipo sin pisarse · Free</div></div>
+    <div class="stack-card"><div class="stack-layer">Producción</div><div class="stack-name">Hostinger / Railway</div><div class="stack-desc">Hosting con soporte PHP nativo · bajo costo mensual · se confirma en la próxima etapa</div></div>
+    <div class="stack-card"><div class="stack-layer">Notificaciones</div><div class="stack-name">Laravel Mail + Queues</div><div class="stack-desc">Alertas de vencimientos por mail · colas de trabajo asíncrono · sin librerías externas</div></div>
+    <div class="stack-card"><div class="stack-layer">CSS / UI</div><div class="stack-name">Bootstrap 5 + Bootstrap Icons</div><div class="stack-desc">Componentes visuales listos · iconografía integrada · diseño responsive sin escribir CSS desde cero</div></div>
+  </div>
+    <div class="arch-grid">
+    <div class="arch-card"><div class="arch-q">¿Por qué PHP + Laravel y no Node.js?</div><div class="arch-a">Laravel tiene curva de aprendizaje mucho más baja: viene con autenticación, exportación Excel, backup y mail incluidos. El equipo puede avanzar más rápido sin configurar librerías separadas. PHP corre nativamente en cualquier hosting económico.</div></div>
+    <div class="arch-card"><div class="arch-q">¿Web app o app móvil?</div><div class="arch-a">Web app responsive con Bootstrap 5. Un solo desarrollo cubre PC (uso diario del estudio) y celular (clientes PyME). Sin instalación, sin app stores, actualizable desde el servidor al instante.</div></div>
+    <div class="arch-card"><div class="arch-q">¿Por qué MySQL con XAMPP?</div><div class="arch-a">El modelo de datos es relacional: Clientes → Documentos → Vencimientos → Movimientos. MySQL lo maneja perfectamente. XAMPP permite trabajar sin internet y sin costos en desarrollo. PHPMyAdmin facilita ver y editar datos sin código.</div></div>
+    <div class="arch-card"><div class="arch-q">¿Cómo funciona la IA para extractos?</div><div class="arch-a">El contador sube el PDF o texto del extracto bancario. Laravel lo envía a la API de OpenAI (GPT-4o), que devuelve los movimientos detectados y los asientos contables propuestos. El contador revisa y confirma antes de guardar.</div></div>
+    <div class="arch-card"><div class="arch-q">Seguridad de los datos contables</div><div class="arch-a">Laravel incluye protección CSRF, encriptación de sesiones y validación de formularios por defecto. Los roles se validan en el servidor con Laravel Sanctum — no se pueden saltear desde el navegador. Backup diario automático con retención de 7 días.</div></div>
+    <div class="arch-card"><div class="arch-q">Hosting de producción</div><div class="arch-a">PHP corre en cualquier hosting económico (Hostinger desde $3/mes). No requiere configuración compleja como Node.js. Se define en la próxima etapa con la base de datos definitiva.</div></div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 9 — ROLES ══ -->
+<section class="slide" id="s9">
+  <div class="slide-label"><span class="s-num">Gestión</span><span class="s-code">08 / 11 · Equipo de trabajo</span></div>
+  <h2 class="slide-h">El equipo de desarrollo</h2>
+  <div class="roles-grid">
+    <div class="rol-card">
+      <div class="rol-av">DM</div>
+      <div class="rol-name">Di Menna, Máximo</div>
+      <div class="rol-title">Project Manager (PM)</div>
+      <div class="rol-desc">Coordinación general del proyecto · Seguimiento de hitos · Comunicación con el cliente</div>
+    </div>
+    <div class="rol-card">
+      <div class="rol-av">IG</div>
+      <div class="rol-name">Ippolito, Gonzalo</div>
+      <div class="rol-title">Desarrollador Backend</div>
+      <div class="rol-desc">API REST · Node.js + Express · Integración bancaria · Base de datos MySQL</div>
+    </div>
+    <div class="rol-card">
+      <div class="rol-av">LV</div>
+      <div class="rol-name">Loureiro, Valentín</div>
+      <div class="rol-title">Desarrollador Frontend</div>
+      <div class="rol-desc">HTML + CSS + Bootstrap · App móvil · Diseño responsive · UX/UI</div>
+    </div>
+    <div class="rol-card">
+      <div class="rol-av">PT</div>
+      <div class="rol-name">Pereyra, Tomás</div>
+      <div class="rol-title">Desarrollador Full Stack</div>
+      <div class="rol-desc">Frontend + Backend · Integración IA para extractos · Testing · Documentación</div>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem">Perfiles de usuario del sistema</div>
+    <div class="grid-4">
+      <div class="card card-accent"><div class="card-label">Administrador</div><div class="card-val">Titular del estudio · acceso total · gestión de usuarios</div></div>
+      <div class="card card-accent"><div class="card-label">Contador</div><div class="card-val">Equipo del estudio · edición completa · carga de movimientos</div></div>
+      <div class="card card-accent"><div class="card-label">Cliente PyME</div><div class="card-val">App móvil · carga de docs · consulta de estado</div></div>
+      <div class="card card-accent"><div class="card-label">Solo lectura</div><div class="card-val">Supervisores externos · reportes sin edición</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 10 — CRONOGRAMA ══ -->
+<section class="slide" id="s10">
+  <div class="slide-label"><span class="s-num">E01→E06</span><span class="s-code">09 / 11 · Planificación temporal</span></div>
+  <h2 class="slide-h">Cronograma 2026</h2>
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:1rem">Proyección · Abril 2026 → Noviembre 2026</div>
+  <table class="crono-table">
+    <thead>
+      <tr>
+        <th style="width:200px;text-align:left">Fase / Hito</th>
+        <th>ABR</th><th>MAY</th><th>JUN</th><th>JUL</th><th>AGO</th><th>SEP</th><th>OCT</th><th>NOV</th><th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>E01 · Relevamiento</td><td><span class="dot-done">✓</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-done">Listo</span></td></tr>
+      <tr><td>1ra Presentación</td><td></td><td><span class="dot-here">← AQUÍ</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-here">Hoy</span></td></tr>
+      <tr><td>Benchmarking</td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>E04 · Diseño UX / Figma</td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>Validación cliente</td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>2da Presentación</td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>E05 · Desarrollo</td><td></td><td></td><td></td><td><span class="dot-here">→</span></td><td><span class="dot-here">→</span></td><td><span class="dot-here">→</span></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>Testing con cliente</td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>Deploy producción</td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>E06 · EXPO Final</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-here">⚡</span></td><td><span class="dot-here">EXPO</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ SLIDE 11 — PROXIMOS HITOS ══ -->
+<section class="slide" id="s11">
+  <div class="slide-label"><span class="s-num">E03→E06</span><span class="s-code">10 / 11 · Próximos pasos</span></div>
+  <h2 class="slide-h">Próximos hitos del proyecto</h2>
+  <div class="hitos-list">
+    <div class="hito">
+      <div class="hito-when">Mayo 2026 · Inmediato</div>
+      <div><div class="hito-title">Benchmarking + GANTT definitivo</div><div class="hito-desc">Analizar sistemas existentes (contabilidad en la nube, apps PyME: Colppy, Xubio, TangoGestión) · definir por qué la solución propia es necesaria · completar la planilla GANTT con horas por rol · confirmar número de equipo</div></div>
+    </div>
+    <div class="hito">
+      <div class="hito-when">Junio 2026 · 2da Presentación</div>
+      <div><div class="hito-title">Prototipado + Validación con Casil + Inicio de desarrollo</div><div class="hito-desc">Diseño de mockups en Figma (responsive, accesible) · validación con Gabriel Casil antes de programar · inicio del desarrollo con Node.js + MySQL · estructura de la base de datos · primeras pantallas funcionales</div></div>
+    </div>
+    <div class="hito">
+      <div class="hito-when">Jul–Sep 2026</div>
+      <div><div class="hito-title">Desarrollo iterativo del sistema</div><div class="hito-desc">Sprints de desarrollo · implementación de RF por prioridad (Alta primero) · integración bancaria · módulo de documentación · testing con el equipo del estudio · integración del backup automático en Google Drive</div></div>
+    </div>
+    <div class="hito">
+      <div class="hito-when">Sep–Oct 2026</div>
+      <div><div class="hito-title">Documentación y preparación de entrega</div><div class="hito-desc">Carpeta del proyecto · manual de usuario para el estudio y clientes PyME · prueba de aceptación final con Casil · configuración del hosting de producción · deploy de la app móvil</div></div>
+    </div>
+    <div class="hito">
+      <div class="hito-when">Oct / Nov 2026 · EXPO</div>
+      <div><div class="hito-title">⚡ Entrega final y presentación del producto terminado</div><div class="hito-desc">Sistema funcionando en producción para el estudio Casil y sus clientes PyME · presentación final ante la cátedra · demo en vivo con datos reales</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 12 — CIERRE ══ -->
+<section class="slide" id="s12">
+  <div class="cierre-wrap">
+    <div class="cierre-left">
+      <div class="cl-num">01</div>
+      <div>
+        <div class="cl-tag">Caso · Evaluación de Proyectos 2026</div>
+        <div class="cl-name">Gabriel Eduardo Casil</div>
+        <div class="cl-sub">Estudio Contable · PyMEs · Tres de Febrero · +30 años</div>
+      </div>
+    </div>
+    <div class="cierre-right">
+      <div>
+        <div class="cr-h">Evaluación<br>de Proyectos</div>
+        <div class="cr-inst">Instituto Leonardo Murialdo · 7mo Informática · 2026<br>Prof. Pedaci, Lourdes · Primera presentación</div>
+        <div class="team-row" style="margin-bottom:1.5rem">
+          <span class="member"><span>01</span>Di Menna, Máximo</span>
+          <span class="member"><span>02</span>Ippolito, Gonzalo</span>
+          <span class="member"><span>03</span>Loureiro, Valentín</span>
+          <span class="member"><span>04</span>Pereyra, Tomás</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- NAVEGACION FLECHAS -->
+<div id="slide-nav" style="position:fixed;bottom:2rem;right:2rem;z-index:300;display:flex;align-items:center;gap:0.5rem">
+  <span id="slide-counter" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(202,255,51,0.5);letter-spacing:0.08em;margin-right:0.25rem"></span>
+  <button onclick="navigate(-1)" style="width:40px;height:40px;border-radius:50%;background:rgba(20,20,20,0.9);border:0.5px solid #2E2E2E;color:#E8E4DC;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.12s" onmouseover="this.style.borderColor='#CAFF33';this.style.color='#CAFF33'" onmouseout="this.style.borderColor='#2E2E2E';this.style.color='#E8E4DC'">&#8592;</button>
+  <button onclick="navigate(1)" style="width:40px;height:40px;border-radius:50%;background:rgba(20,20,20,0.9);border:0.5px solid #2E2E2E;color:#E8E4DC;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.12s" onmouseover="this.style.borderColor='#CAFF33';this.style.color='#CAFF33'" onmouseout="this.style.borderColor='#2E2E2E';this.style.color='#E8E4DC'">&#8594;</button>
+</div>
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+function updateCounter(){
+  document.getElementById('slide-counter').textContent = (current+1)+' / '+slides.length;
+}
+function navigate(dir){
+  const next = current + dir;
+  if(next < 0 || next >= slides.length) return;
+  current = next;
+  slides[current].scrollIntoView({behavior:'smooth'});
+  updateCounter();
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+});
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ current = slides.indexOf(e.target); updateCounter(); }});
+}, {threshold:0.5});
+slides.forEach(s => observer.observe(s));
+updateCounter();
+</script>
+
+</body>
+</html>

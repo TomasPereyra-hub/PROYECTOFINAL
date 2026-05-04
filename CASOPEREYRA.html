@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caso 02 — Héctor Pereyra · Evaluación de Proyectos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080810;--surface:#0D1119;--card:#131B26;--card2:#192030;
+  --border:#1A2538;--border2:#22304A;
+  --text:#E8E4DC;--muted:#6A7D92;--muted2:#151E2E;
+  --blue:#1A6BFF;--blue2:#0A4FCC;--blue3:rgba(26,107,255,0.12);
+  --lime:#CAFF33;--red:#FF3C2F;--amber:#BA7517;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.6;scroll-behavior:smooth}
+
+nav{position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:200;
+  background:rgba(8,8,16,0.94);backdrop-filter:blur(16px);
+  border:0.5px solid var(--border2);border-radius:50px;
+  display:flex;align-items:center;gap:0;padding:0.35rem 0.35rem 0.35rem 1.2rem;
+  white-space:nowrap;max-width:96vw}
+.nav-case{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-right:0.8rem}
+.nav-links{display:flex;gap:0.1rem;overflow-x:auto}
+.nav-links a{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);text-decoration:none;padding:0.35rem 0.7rem;border-radius:50px;transition:all 0.12s;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--blue);background:rgba(26,107,255,0.08)}
+.nav-badge{background:var(--blue);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;padding:0.35rem 0.85rem;border-radius:50px;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap}
+
+.slide{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 6% 5rem;position:relative;overflow:hidden}
+.slide+.slide{border-top:0.5px solid var(--border)}
+
+/* ─── PORTADA ─── */
+#s1{background:var(--bg)}
+.s1-bg-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(140px,22vw,260px);line-height:1;color:var(--muted2);position:absolute;right:-2%;bottom:-8%;letter-spacing:-0.02em;user-select:none;pointer-events:none}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:28px;height:2px;background:var(--blue);border-radius:1px}
+.s1-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);line-height:0.88;color:var(--text);letter-spacing:0.01em;margin-bottom:0.5rem}
+.s1-title em{color:var(--blue);font-style:normal}
+.s1-role{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-bottom:2.5rem;letter-spacing:0.04em}
+.tags{display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:4px 12px;border-radius:50px;border:0.5px solid var(--border2);color:var(--muted)}
+.tag-blue{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
+.team-row{display:flex;gap:0.45rem;flex-wrap:wrap}
+.member{background:var(--card);border:0.5px solid var(--border2);border-radius:50px;padding:0.3rem 0.85rem;font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+.member span{color:var(--blue);margin-right:4px;font-weight:600}
+
+/* ─── SHARED ─── */
+.slide-label{display:flex;align-items:center;gap:0.6rem;margin-bottom:1.75rem}
+.s-num{background:var(--blue);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:3px 9px;border-radius:50px;letter-spacing:0.1em;text-transform:uppercase}
+.s-code{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
+.slide-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);color:var(--text);margin-bottom:1.75rem;letter-spacing:0.02em;line-height:1}
+
+.card{background:var(--card);border:0.5px solid var(--border2);border-radius:14px;padding:1.25rem}
+.card-accent{position:relative;overflow:hidden}
+.card-accent::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.card-label{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.card-val{font-size:13px;color:var(--text);font-weight:500;line-height:1.4}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
+.grid-2-3{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+.quote{background:var(--card);border:0.5px solid var(--border2);border-radius:12px;padding:1.2rem 1.4rem;display:flex;gap:0.75rem;align-items:flex-start}
+.quote-bar{width:3px;background:var(--blue);border-radius:2px;flex-shrink:0;align-self:stretch;min-height:20px}
+.quote-text{font-size:13px;color:var(--text);line-height:1.7;font-style:italic}
+.quote-cite{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:0.4rem;display:block;letter-spacing:0.04em}
+
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#fff;flex-shrink:0}
+
+/* ─── DIAGNOSTICO ─── */
+.diag-header{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:0.75rem}
+.dh-red{background:rgba(255,60,47,0.1);color:var(--red);border:0.5px solid rgba(255,60,47,0.25)}
+.dh-blue{background:rgba(26,107,255,0.1);color:var(--blue);border:0.5px solid rgba(26,107,255,0.25)}
+.diag-row{background:var(--card);border:0.5px solid var(--border2);border-radius:9px;padding:0.7rem 0.9rem;margin-bottom:0.4rem;font-size:12px;color:var(--text);display:flex;gap:0.5rem;align-items:flex-start;line-height:1.5}
+.diag-row::before{content:'';width:3px;min-height:14px;border-radius:2px;flex-shrink:0;margin-top:2px}
+.dr-red::before{background:var(--red)}
+.dr-blue::before{background:var(--blue)}
+
+/* ─── RF TABLE ─── */
+.rf-table{width:100%;border-collapse:collapse}
+.rf-table thead tr{background:var(--card2)}
+.rf-table th{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:0.65rem 0.75rem;text-align:left;border-bottom:0.5px solid var(--border2)}
+.rf-table td{padding:0.7rem 0.75rem;font-size:12px;color:var(--text);border-bottom:0.5px solid var(--border);vertical-align:top;line-height:1.5}
+.rf-table tr:last-child td{border-bottom:none}
+.rf-table tr:hover td{background:rgba(26,107,255,0.02)}
+.badge-id{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:rgba(26,107,255,0.15);color:var(--blue)}
+.badge-alta{background:rgba(255,60,47,0.1);color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;padding:2px 7px;border-radius:4px}
+.badge-media{background:rgba(186,117,23,0.15);color:var(--amber);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;padding:2px 7px;border-radius:4px}
+
+/* ─── RNF + ALCANCE ─── */
+.rnf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-bottom:1.5rem}
+.rnf{background:var(--card);border:0.5px solid var(--border2);border-radius:11px;padding:0.9rem;transition:border-color 0.15s}
+.rnf:hover{border-color:var(--blue)}
+.rnf-id{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--blue);font-weight:700;letter-spacing:0.1em;margin-bottom:4px}
+.rnf-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px}
+.rnf-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.alcance-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.alcance-box{background:var(--card);border:0.5px solid var(--border2);border-radius:11px;padding:1rem 1.1rem}
+.alcance-title{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem}
+.at-si{color:#4ADE80}.at-no{color:var(--red)}
+.alcance-item{font-size:12px;color:var(--text);margin-bottom:0.35rem;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.ai-si::before{content:'→';color:#4ADE80;flex-shrink:0}
+.ai-no::before{content:'✗';color:var(--red);flex-shrink:0}
+
+/* ─── OKR ─── */
+.okr{background:var(--card);border:0.5px solid var(--border2);border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:0.6rem}
+.okr-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.6rem}
+.okr-title::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.okr-krs{display:flex;flex-direction:column;gap:0.25rem;padding-left:1.25rem}
+.okr-kr{font-size:11px;color:var(--muted);line-height:1.5;display:flex;gap:6px}
+.okr-kr::before{content:'·';color:var(--blue);flex-shrink:0}
+
+/* ─── STACK ─── */
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.65rem;margin-bottom:1.5rem}
+.stack-card{background:var(--card);border:0.5px solid var(--border2);border-radius:12px;padding:1rem;transition:border-color 0.15s}
+.stack-card:hover{border-color:var(--blue)}
+.stack-layer{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--blue);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:5px}
+.stack-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.stack-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.65rem}
+.arch-card{background:var(--card);border:0.5px solid var(--border2);border-radius:11px;padding:0.9rem}
+.arch-q{font-size:12px;font-weight:500;color:var(--text);margin-bottom:0.35rem}
+.arch-a{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ─── FLUJO ─── */
+.flujo{display:flex;flex-direction:column;gap:0.4rem}
+.flujo-step{background:var(--card);border:0.5px solid var(--border2);border-radius:11px;padding:0.9rem 1.1rem;display:grid;grid-template-columns:40px 1fr;gap:0.9rem;align-items:center;transition:border-color 0.15s}
+.flujo-step:hover{border-color:var(--blue)}
+.flujo-n{width:40px;height:40px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#fff;flex-shrink:0}
+.flujo-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.flujo-desc{font-size:11px;color:var(--muted)}
+
+/* ─── ROLES ─── */
+.roles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
+.rol-card{background:var(--card);border:0.5px solid var(--border2);border-radius:14px;padding:1.25rem;text-align:center}
+.rol-av{width:52px;height:52px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#fff;margin:0 auto 0.75rem}
+.rol-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:0.25rem}
+.rol-title{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--blue);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem}
+.rol-desc{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ─── CRONOGRAMA ─── */
+.crono-table{width:100%;border-collapse:collapse}
+.crono-table th{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;padding:0.5rem 0.6rem;text-align:center;border-bottom:0.5px solid var(--border2)}
+.crono-table th:first-child{text-align:left}
+.crono-table td{padding:0.55rem 0.6rem;font-size:11px;color:var(--text);border-bottom:0.5px solid var(--border);text-align:center}
+.crono-table td:first-child{text-align:left;font-weight:500;font-size:12px}
+.crono-table tr:hover td{background:rgba(26,107,255,0.02)}
+.dot-done{background:var(--blue);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px}
+.dot-here{background:rgba(26,107,255,0.15);color:var(--blue);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;border:0.5px solid rgba(26,107,255,0.3)}
+.dot-pend{color:var(--muted2);font-family:'IBM Plex Mono',monospace;font-size:9px}
+
+/* ─── HITOS ─── */
+.hitos-list{display:flex;flex-direction:column;gap:0.6rem}
+.hito{background:var(--card);border:0.5px solid var(--border2);border-radius:12px;padding:1.1rem 1.25rem;display:grid;grid-template-columns:140px 1fr;gap:1.25rem;align-items:start}
+.hito-when{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:var(--blue);letter-spacing:0.06em;text-transform:uppercase;line-height:1.4}
+.hito-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:0.25rem}
+.hito-desc{font-size:11px;color:var(--muted);line-height:1.55}
+
+/* ─── CIERRE ─── */
+#s12{background:var(--bg);padding-bottom:0;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end}
+.cierre-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:65vh}
+.cierre-left{background:var(--blue);padding:3.5rem;display:flex;flex-direction:column;justify-content:space-between;border-radius:18px 0 0 0}
+.cl-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,12vw,140px);line-height:1;color:rgba(255,255,255,0.1)}
+.cl-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem}
+.cl-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;line-height:1;margin-bottom:0.25rem}
+.cl-sub{font-size:12px;color:rgba(255,255,255,0.5)}
+.cierre-right{background:var(--card);padding:3.5rem;display:flex;flex-direction:column;justify-content:space-between;border-radius:0 18px 0 0}
+.cr-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);color:var(--text);line-height:1;margin-bottom:0.75rem}
+.cr-inst{font-size:12px;color:var(--muted);margin-bottom:1.5rem}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-case">Caso 02</span>
+  <div class="nav-links">
+    <a href="#s1">Portada</a>
+    <a href="#s2">Perfil</a>
+    <a href="#s3">Situación</a>
+    <a href="#s4">Diagnóstico</a>
+    <a href="#s5">RF</a>
+    <a href="#s6">RNF</a>
+    <a href="#s7">OKRs</a>
+    <a href="#s8">Tech</a>
+    <a href="#s9">Equipo</a>
+    <a href="#s10">Cronograma</a>
+    <a href="#s11">Hitos</a>
+  </div>
+  <span class="nav-badge">Logística</span>
+</nav>
+
+<!-- ══ SLIDE 1 — PORTADA ══ -->
+<section class="slide" id="s1">
+  <div class="s1-bg-num">02</div>
+  <div class="eyebrow">Evaluación de Proyectos · Instituto Leonardo Murialdo · 2026 · Primera presentación</div>
+  <h1 class="s1-title">Héctor<br><em>Pereyra</em></h1>
+  <p class="s1-role">Titular · Empresa de Logística · Villa Ballester, Buenos Aires · +15 años de trayectoria</p>
+  <div class="tags">
+    <span class="tag tag-blue">Caso 02</span>
+    <span class="tag">Logística</span>
+    <span class="tag">Depósito</span>
+    <span class="tag">Stock en tiempo real</span>
+    <span class="tag">Trazabilidad</span>
+    <span class="tag">Nube</span>
+  </div>
+  <div class="team-row">
+    <span class="member"><span>01</span>Di Menna, Máximo</span>
+    <span class="member"><span>02</span>Ippolito, Gonzalo</span>
+    <span class="member"><span>03</span>Loureiro, Valentín</span>
+    <span class="member"><span>04</span>Pereyra, Tomás</span>
+  </div>
+</section>
+
+<!-- ══ SLIDE 2 — PERFIL ══ -->
+<section class="slide" id="s2">
+  <div class="slide-label"><span class="s-num">E01</span><span class="s-code">01 / 11 · Perfil del cliente</span></div>
+  <h2 class="slide-h">¿Quién es Héctor?</h2>
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start">
+    <div class="avatar">HP</div>
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--text);line-height:1;margin-bottom:0.25rem">Héctor Pereyra</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:1.25rem">Titular · Empresa de Logística · Villa Ballester · más de 15 años en el rubro</div>
+      <div class="grid-3">
+        <div class="card card-accent"><div class="card-label">Operación</div><div class="card-val">Depósito · control de stock · seguimiento de envíos</div></div>
+        <div class="card card-accent"><div class="card-label">Sistema actual</div><div class="card-val">Control 100% manual · sin digitalización</div></div>
+        <div class="card card-accent"><div class="card-label">Usuarios</div><div class="card-val">Múltiples operarios con distintos roles</div></div>
+        <div class="card card-accent"><div class="card-label">Dispositivos</div><div class="card-val">PC · tablet · celular</div></div>
+        <div class="card card-accent"><div class="card-label">Escáner</div><div class="card-val">Handheld o celular — código de barras</div></div>
+        <div class="card card-accent"><div class="card-label">Problema raíz</div><div class="card-val">Sin trazabilidad ni stock en tiempo real</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem">Instrumentos de relevamiento</div>
+    <div class="grid-2">
+      <div class="card"><div style="font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px">Entrevista estructurada</div><div style="font-size:11px;color:var(--muted)">Preguntas abiertas · Bloques temáticos: operación, stock, envíos, tecnología · ✓ Realizada con Héctor Pereyra</div></div>
+      <div class="card"><div style="font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px">Relevamiento del depósito</div><div style="font-size:11px;color:var(--muted)">Observación del flujo actual · mapeo de sectores y estanterías · identificación de puntos críticos sin control</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 3 — SITUACION ACTUAL ══ -->
+<section class="slide" id="s3">
+  <div class="slide-label"><span class="s-num">E01</span><span class="s-code">02 / 11 · Situación actual</span></div>
+  <h2 class="slide-h">Problemas detectados en el depósito</h2>
+  <div class="quote" style="margin-bottom:1rem">
+    <div class="quote-bar"></div>
+    <div><div class="quote-text">"Necesito digitalizar y automatizar estos procesos para mejorar la eficiencia, reducir errores humanos y tener control en tiempo real."</div><span class="quote-cite">— Héctor Pereyra</span></div>
+  </div>
+  <div class="grid-2" style="gap:0.7rem">
+    <div class="card" style="display:flex;gap:0.75rem;align-items:flex-start">
+      <span style="font-size:20px;flex-shrink:0">📦</span>
+      <div><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px">Sin registro de stock digital</div><div style="font-size:11px;color:var(--muted);line-height:1.6">El stock del depósito no está digitalizado. No hay visibilidad en tiempo real de qué hay, cuánto hay ni dónde está cada producto. El control es manual y propenso a errores.</div></div>
+    </div>
+    <div class="card" style="display:flex;gap:0.75rem;align-items:flex-start">
+      <span style="font-size:20px;flex-shrink:0">🗺️</span>
+      <div><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px">Sin mapa de ubicaciones en el depósito</div><div style="font-size:11px;color:var(--muted);line-height:1.6">Los productos no tienen una ubicación asignada y registrada en un sistema. Encontrar un producto depende del conocimiento personal de cada operario.</div></div>
+    </div>
+    <div class="card" style="display:flex;gap:0.75rem;align-items:flex-start">
+      <span style="font-size:20px;flex-shrink:0">🚚</span>
+      <div><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px">Sin trazabilidad de envíos</div><div style="font-size:11px;color:var(--muted);line-height:1.6">No hay registro del recorrido de cada producto: desde que ingresa, dónde está, en qué estado y cuándo sale. El historial es inexistente o está en papel.</div></div>
+    </div>
+    <div class="card" style="display:flex;gap:0.75rem;align-items:flex-start">
+      <span style="font-size:20px;flex-shrink:0">⚠️</span>
+      <div><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px">Errores humanos sin alertas</div><div style="font-size:11px;color:var(--muted);line-height:1.6">Los productos mal ubicados, con stock incorrecto o no registrados se detectan tarde o no se detectan. Sin sistema de alertas, el error queda invisible hasta que genera un problema mayor.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 4 — DIAGNOSTICO ══ -->
+<section class="slide" id="s4">
+  <div class="slide-label"><span class="s-num">E01</span><span class="s-code">03 / 11 · Diagnóstico</span></div>
+  <h2 class="slide-h">Síntomas vs. causas raíz</h2>
+  <div class="grid-2-3">
+    <div>
+      <div class="diag-header dh-red">Síntomas (lo que dicen)</div>
+      <div class="diag-row dr-red">No saben en tiempo real cuánto stock hay disponible</div>
+      <div class="diag-row dr-red">Buscar un producto en el depósito consume tiempo innecesario</div>
+      <div class="diag-row dr-red">No hay registro del recorrido de un envío desde ingreso hasta despacho</div>
+      <div class="diag-row dr-red">Errores de stock detectados tarde — después de que generan un problema</div>
+      <div class="diag-row dr-red">No se puede acceder a la información desde celular o tablet en el depósito</div>
+    </div>
+    <div>
+      <div class="diag-header dh-blue">Causas raíz (la razón real)</div>
+      <div class="diag-row dr-blue">No existe ningún sistema digital de gestión de stock</div>
+      <div class="diag-row dr-blue">Los productos no tienen ubicación asignada y registrada digitalmente</div>
+      <div class="diag-row dr-blue">Sin sistema de trazabilidad no hay historial de movimientos</div>
+      <div class="diag-row dr-blue">Sin alertas automáticas los errores solo se detectan manualmente</div>
+      <div class="diag-row dr-blue">El control actual es local y no está en la nube ni accesible desde cualquier dispositivo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 5 — RF ══ -->
+<section class="slide" id="s5">
+  <div class="slide-label"><span class="s-num">E03</span><span class="s-code">04 / 11 · Requerimientos funcionales</span></div>
+  <h2 class="slide-h">Requerimientos Funcionales (RF)</h2>
+  <table class="rf-table">
+    <thead>
+      <tr><th style="width:60px">ID</th><th style="width:60px">Prio.</th><th>Descripción</th><th>Origen</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="badge-id">RF01</span></td><td><span class="badge-alta">Alta</span></td><td>Carga de productos con escáner de código de barras — registro automático al escanear, sin escritura manual. Compatible con handheld y celular</td><td>Necesidad de velocidad y cero errores en la carga</td></tr>
+      <tr><td><span class="badge-id">RF02</span></td><td><span class="badge-alta">Alta</span></td><td>Stock en tiempo real — cantidad, tipo de producto y estado visible instantáneamente: ingresado / en tránsito interno / despachado</td><td>Sin visibilidad actual del stock disponible</td></tr>
+      <tr><td><span class="badge-id">RF03</span></td><td><span class="badge-alta">Alta</span></td><td>Ubicaciones en depósito — sector, estantería, fila y nivel asignados a cada producto. Al escanear, el sistema indica la ubicación exacta</td><td>Tiempo perdido buscando productos sin sistema</td></tr>
+      <tr><td><span class="badge-id">RF04</span></td><td><span class="badge-alta">Alta</span></td><td>Actualización de ubicación al mover un producto — el operario escanea y confirma la nueva ubicación. El sistema registra el cambio</td><td>Productos que se mueven dentro del depósito</td></tr>
+      <tr><td><span class="badge-id">RF05</span></td><td><span class="badge-alta">Alta</span></td><td>Trazabilidad completa del envío — línea de tiempo: ingreso → almacenamiento → preparación → despacho. Cada movimiento queda registrado</td><td>Sin historial del recorrido de los productos</td></tr>
+      <tr><td><span class="badge-id">RF06</span></td><td><span class="badge-alta">Alta</span></td><td>Perfiles y permisos diferenciados — Administrador, Operario, Supervisor. Los permisos se validan en servidor, no solo en frontend</td><td>Múltiples operarios con distintas responsabilidades</td></tr>
+      <tr><td><span class="badge-id">RF07</span></td><td><span class="badge-media">Media</span></td><td>Alertas automáticas — producto no encontrado, error de stock, producto mal ubicado. Notificaciones dentro del sistema y por mail</td><td>Errores detectados tarde en el proceso actual</td></tr>
+      <tr><td><span class="badge-id">RF08</span></td><td><span class="badge-media">Media</span></td><td>Panel de control unificado — stock, ubicaciones, movimientos activos y alertas en una sola pantalla al iniciar sesión</td><td>Necesidad de visión global en tiempo real</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ SLIDE 6 — RNF + ALCANCE ══ -->
+<section class="slide" id="s6">
+  <div class="slide-label"><span class="s-num">E03</span><span class="s-code">05 / 11 · RNF y alcance</span></div>
+  <h2 class="slide-h">Requerimientos No Funcionales y Alcance</h2>
+  <div class="rnf-grid">
+    <div class="rnf"><div class="rnf-id">RNF-01</div><div class="rnf-title">Diseño Responsive · Mobile-First</div><div class="rnf-desc">Los operarios usan celular y tablet en el depósito — interfaz optimizada para pantallas pequeñas</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-02</div><div class="rnf-title">Interfaz simple · curva ≤ 30 min</div><div class="rnf-desc">Los operarios no son técnicos — flujos críticos completables sin capacitación extensa</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-03</div><div class="rnf-title">Plataforma en la nube</div><div class="rnf-desc">Acceso desde cualquier dispositivo · sin instalación · datos sincronizados en tiempo real</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-04</div><div class="rnf-title">Tolerancia a conexión inestable</div><div class="rnf-desc">En un depósito el WiFi puede ser débil — sin pérdida de datos si se cae la conexión durante el registro</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-05</div><div class="rnf-title">Roles en servidor · no solo frontend</div><div class="rnf-desc">Los permisos se validan en backend — no pueden ser saltados desde el cliente</div></div>
+    <div class="rnf"><div class="rnf-id">RNF-06</div><div class="rnf-title">Escalabilidad · multi-depósito</div><div class="rnf-desc">El sistema debe crecer con la empresa: más productos, más depósitos, más usuarios sin rediseñar</div></div>
+  </div>
+  <div class="alcance-grid">
+    <div class="alcance-box">
+      <div class="alcance-title at-si">✓ El sistema SÍ hará</div>
+      <div class="alcance-item ai-si">Gestión de stock con escáner de código de barras</div>
+      <div class="alcance-item ai-si">Ubicaciones en depósito (sector / estantería / fila / nivel)</div>
+      <div class="alcance-item ai-si">Trazabilidad completa: ingreso → almacenamiento → despacho</div>
+      <div class="alcance-item ai-si">Panel de control en tiempo real accesible desde cualquier dispositivo</div>
+      <div class="alcance-item ai-si">Alertas automáticas por errores de stock y productos mal ubicados</div>
+      <div class="alcance-item ai-si">Perfiles y permisos diferenciados por rol</div>
+    </div>
+    <div class="alcance-box">
+      <div class="alcance-title at-no">✗ El sistema NO hará</div>
+      <div class="alcance-item ai-no">Integración con sistemas externos de terceros (e-commerce, ERP)</div>
+      <div class="alcance-item ai-no">Facturación ni gestión comercial — solo logística interna del depósito</div>
+      <div class="alcance-item ai-no">Seguimiento de envíos una vez que salen del depósito (tracking externo)</div>
+      <div class="alcance-item ai-no">Gestión de RRHH ni nómina del personal del depósito</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 7 — OKRs ══ -->
+<section class="slide" id="s7">
+  <div class="slide-label"><span class="s-num">E01–E03</span><span class="s-code">06 / 11 · OKRs del proyecto</span></div>
+  <h2 class="slide-h">Metas medibles</h2>
+  <div class="okr"><div class="okr-title">Obj 1 — Stock del depósito 100% digitalizado y confiable</div><div class="okr-krs"><div class="okr-kr">Pasar de 0% a 100% de movimientos registrados digitalmente desde el día 1 de uso</div><div class="okr-kr">Reducir discrepancias de stock de "detectadas tarde" a 0 incidencias por mes en 60 días</div></div></div>
+  <div class="okr"><div class="okr-title">Obj 2 — Eliminar el tiempo perdido buscando productos</div><div class="okr-krs"><div class="okr-kr">Tiempo de localización de un producto en el depósito reducido en ≥ 70% desde el día 1</div><div class="okr-kr">100% de los productos tienen ubicación asignada y actualizada en el sistema</div></div></div>
+  <div class="okr"><div class="okr-title">Obj 3 — Trazabilidad completa de todos los envíos</div><div class="okr-krs"><div class="okr-kr">100% de los envíos con línea de tiempo completa: ingreso → almacenamiento → preparación → despacho</div><div class="okr-kr">0 envíos despachados sin registro completo en el sistema</div></div></div>
+  <div class="okr"><div class="okr-title">Obj 4 — Sistema adoptado por todo el equipo operativo</div><div class="okr-krs"><div class="okr-kr">100% de los operarios completan el flujo de registro sin asistencia en la primera sesión</div><div class="okr-kr">Ningún operario necesita zoom ni capacitación especial para usar el sistema desde celular</div></div></div>
+  <div class="okr"><div class="okr-title">Obj 5 — Sistema preparado para crecer</div><div class="okr-krs"><div class="okr-kr">El sistema puede incorporar un nuevo depósito sin rediseño arquitectónico</div><div class="okr-kr">La cantidad de usuarios y productos no degrada el rendimiento del sistema</div></div></div>
+</section>
+
+<!-- ══ SLIDE 8 — TECH STACK ══ -->
+<section class="slide" id="s8">
+  <div class="slide-label"><span class="s-num">E02</span><span class="s-code">07 / 11 · Factibilidad técnica</span></div>
+  <h2 class="slide-h">Tech Stack del proyecto</h2>
+    <div class="stack-grid">
+    <div class="stack-card"><div class="stack-layer">Frontend</div><div class="stack-name">HTML5 + CSS3 + Bootstrap 5</div><div class="stack-desc">Responsive · Mobile-First · Optimizado para uso en depósito con celular · Free / OSS</div></div>
+    <div class="stack-card"><div class="stack-layer">Backend</div><div class="stack-name">PHP 8 + Laravel 11</div><div class="stack-desc">Framework MVC maduro · Eloquent ORM · Autenticación incluida · Fácil de aprender · Más simple que Node.js para el equipo</div></div>
+    <div class="stack-card"><div class="stack-layer">Base de datos</div><div class="stack-name">MySQL · dev con XAMPP</div><div class="stack-desc">Modelo relacional: Productos → Ubicaciones → Movimientos → Usuarios · PHPMyAdmin incluido para ver datos fácilmente</div></div>
+    <div class="stack-card"><div class="stack-layer">Escáner</div><div class="stack-name">ZXing.js (código de barras)</div><div class="stack-desc">Lectura de código de barras y QR desde la cámara del celular · sin app adicional · funciona directo en el navegador</div></div>
+    <div class="stack-card"><div class="stack-layer">Tiempo real</div><div class="stack-name">Laravel Echo + Pusher</div><div class="stack-desc">Actualización de stock y ubicaciones en tiempo real · cuando un operario mueve un producto todos lo ven al instante</div></div>
+    <div class="stack-card"><div class="stack-layer">Autenticación</div><div class="stack-name">Laravel Breeze / Sanctum</div><div class="stack-desc">Login y roles incluidos en Laravel · permisos por rol validados en servidor · sin librerías extra</div></div>
+    <div class="stack-card"><div class="stack-layer">Backup</div><div class="stack-name">Spatie Laravel Backup</div><div class="stack-desc">Backup automático diario de la base de datos · almacenamiento en Google Drive · últimos 7 días disponibles · Free / OSS</div></div>
+    <div class="stack-card"><div class="stack-layer">Dev local</div><div class="stack-name">XAMPP + Composer</div><div class="stack-desc">Apache + MySQL + PHP · Composer gestiona los paquetes · entorno de desarrollo completo y sin costo</div></div>
+    <div class="stack-card"><div class="stack-layer">Repositorio</div><div class="stack-name">GitHub</div><div class="stack-desc">Control de versiones · historial de cambios · trabajo en equipo sin pisarse · Free</div></div>
+    <div class="stack-card"><div class="stack-layer">Producción</div><div class="stack-name">Hostinger / Railway</div><div class="stack-desc">Hosting con soporte PHP nativo · bajo costo mensual · acceso desde cualquier dispositivo sin instalar nada</div></div>
+    <div class="stack-card"><div class="stack-layer">Notificaciones</div><div class="stack-name">Laravel Mail + Queues</div><div class="stack-desc">Alertas automáticas por mail cuando hay errores de stock o productos mal ubicados · colas asíncronas</div></div>
+    <div class="stack-card"><div class="stack-layer">CSS / UI</div><div class="stack-name">Bootstrap 5 + Bootstrap Icons</div><div class="stack-desc">Componentes visuales listos · iconografía integrada · diseño responsive sin escribir CSS desde cero</div></div>
+  </div>
+    <div class="arch-grid">
+    <div class="arch-card"><div class="arch-q">¿Por qué PHP + Laravel y no Node.js?</div><div class="arch-a">Laravel tiene curva de aprendizaje mucho más baja: viene con autenticación, roles, backup y notificaciones incluidos. El equipo puede avanzar más rápido. PHP corre nativamente en cualquier hosting económico sin configuración extra.</div></div>
+    <div class="arch-card"><div class="arch-q">¿Web app o app móvil nativa?</div><div class="arch-a">Web app responsive con Bootstrap 5. Un solo desarrollo cubre PC (supervisores) y celular (operarios en el depósito). Sin instalación, sin app stores, actualizable desde el servidor al instante.</div></div>
+    <div class="arch-card"><div class="arch-q">¿Cómo funciona el escáner?</div><div class="arch-a">ZXing.js accede a la cámara del celular directo desde el navegador. El operario apunta al código de barras y el sistema carga el producto automáticamente. Sin app adicional, sin instalación.</div></div>
+    <div class="arch-card"><div class="arch-q">¿Cómo funciona el tiempo real?</div><div class="arch-a">Laravel Echo + Pusher envían eventos al navegador cuando cambia el stock o una ubicación. El supervisor ve los cambios al instante en el panel sin recargar la página.</div></div>
+    <div class="arch-card"><div class="arch-q">Seguridad y permisos</div><div class="arch-a">Laravel incluye protección CSRF y validación por defecto. Los roles (Administrador, Operario, Supervisor) se validan en el servidor con Laravel Sanctum — no se pueden saltear desde el navegador.</div></div>
+    <div class="arch-card"><div class="arch-q">Hosting de producción</div><div class="arch-a">PHP corre en cualquier hosting económico (Hostinger desde $3/mes). No requiere configuración compleja. El objetivo: el cliente accede desde cualquier dispositivo sin instalar nada.</div></div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 9 — ROLES ══ -->
+<section class="slide" id="s9">
+  <div class="slide-label"><span class="s-num">Gestión</span><span class="s-code">08 / 11 · Equipo de trabajo</span></div>
+  <h2 class="slide-h">El equipo de desarrollo</h2>
+  <div class="roles-grid">
+    <div class="rol-card"><div class="rol-av">DM</div><div class="rol-name">Di Menna, Máximo</div><div class="rol-title">Project Manager (PM)</div><div class="rol-desc">Coordinación general · Seguimiento de hitos · Comunicación con el cliente</div></div>
+    <div class="rol-card"><div class="rol-av">IG</div><div class="rol-name">Ippolito, Gonzalo</div><div class="rol-title">Desarrollador Backend</div><div class="rol-desc">API REST · Node.js + Express · WebSockets · Base de datos MySQL · Integración escáner</div></div>
+    <div class="rol-card"><div class="rol-av">LV</div><div class="rol-name">Loureiro, Valentín</div><div class="rol-title">Desarrollador Frontend</div><div class="rol-desc">HTML + CSS + Bootstrap · Interfaz móvil del depósito · Panel de control · UX/UI</div></div>
+    <div class="rol-card"><div class="rol-av">PT</div><div class="rol-name">Pereyra, Tomás</div><div class="rol-title">Desarrollador Full Stack</div><div class="rol-desc">Frontend + Backend · Integración escáner · Trazabilidad · Testing · Documentación</div></div>
+  </div>
+  <div style="margin-top:1.5rem">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem">Perfiles de usuario del sistema</div>
+    <div class="grid-3">
+      <div class="card card-accent"><div class="card-label">Administrador</div><div class="card-val">Titular · acceso total · gestión de usuarios y configuración del depósito</div></div>
+      <div class="card card-accent"><div class="card-label">Operario</div><div class="card-val">Equipo del depósito · carga de productos · movimientos · actualización de ubicaciones</div></div>
+      <div class="card card-accent"><div class="card-label">Supervisor</div><div class="card-val">Solo lectura · panel de control en tiempo real · historial de movimientos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 10 — CRONOGRAMA ══ -->
+<section class="slide" id="s10">
+  <div class="slide-label"><span class="s-num">E01→E06</span><span class="s-code">09 / 11 · Planificación temporal</span></div>
+  <h2 class="slide-h">Cronograma 2026</h2>
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:1rem">Proyección · Abril 2026 → Noviembre 2026</div>
+  <table class="crono-table">
+    <thead>
+      <tr><th style="width:200px;text-align:left">Fase / Hito</th><th>ABR</th><th>MAY</th><th>JUN</th><th>JUL</th><th>AGO</th><th>SEP</th><th>OCT</th><th>NOV</th><th>Estado</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>E01 · Relevamiento</td><td><span class="dot-done">✓</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-done">Listo</span></td></tr>
+      <tr><td>1ra Presentación</td><td></td><td><span class="dot-here">← AQUÍ</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-here">Hoy</span></td></tr>
+      <tr><td>Benchmarking</td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>E04 · Diseño UX / Figma</td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>Validación cliente</td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>2da Presentación</td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>E05 · Desarrollo</td><td></td><td></td><td></td><td><span class="dot-here">→</span></td><td><span class="dot-here">→</span></td><td><span class="dot-here">→</span></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>Testing con cliente</td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>Deploy producción</td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-here">→</span></td><td></td><td><span class="dot-pend">⚠ Pend.</span></td></tr>
+      <tr><td>E06 · EXPO Final</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot-here">⚡</span></td><td><span class="dot-here">EXPO</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ SLIDE 11 — HITOS ══ -->
+<section class="slide" id="s11">
+  <div class="slide-label"><span class="s-num">E03→E06</span><span class="s-code">10 / 11 · Próximos pasos</span></div>
+  <h2 class="slide-h">Próximos hitos del proyecto</h2>
+  <div class="hitos-list">
+    <div class="hito"><div class="hito-when">Mayo 2026 · Inmediato</div><div><div class="hito-title">Benchmarking + GANTT definitivo</div><div class="hito-desc">Analizar sistemas existentes de gestión de depósitos (Odoo WMS, inFlow, WMS simples) · definir por qué la solución propia es necesaria · completar la planilla GANTT con horas por rol</div></div></div>
+    <div class="hito"><div class="hito-when">Junio 2026 · 2da Presentación</div><div><div class="hito-title">Prototipado + Validación con Pereyra + Inicio de desarrollo</div><div class="hito-desc">Diseño de mockups en Figma (responsive, optimizado para operarios) · validación con Héctor Pereyra antes de programar · inicio del desarrollo con Node.js + MySQL · estructura de la base de datos · primeras pantallas funcionales</div></div></div>
+    <div class="hito"><div class="hito-when">Jul–Sep 2026</div><div><div class="hito-title">Desarrollo iterativo del sistema</div><div class="hito-desc">Sprints de desarrollo · implementación de RF por prioridad (Alta primero) · integración del escáner de código de barras · módulo de ubicaciones · trazabilidad end-to-end · testing con el equipo operativo del depósito</div></div></div>
+    <div class="hito"><div class="hito-when">Sep–Oct 2026</div><div><div class="hito-title">Documentación y preparación de entrega</div><div class="hito-desc">Carpeta del proyecto · manual de usuario para operarios y supervisores · prueba de aceptación final con Héctor · configuración del hosting de producción · capacitación del equipo</div></div></div>
+    <div class="hito"><div class="hito-when">Oct / Nov 2026 · EXPO</div><div><div class="hito-title">⚡ Entrega final y presentación del producto terminado</div><div class="hito-desc">Sistema funcionando en producción para la empresa de Héctor Pereyra · presentación final ante la cátedra · demo en vivo con escáner y datos reales del depósito</div></div></div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 12 — CIERRE ══ -->
+<section class="slide" id="s12">
+  <div class="cierre-wrap">
+    <div class="cierre-left">
+      <div class="cl-num">02</div>
+      <div>
+        <div class="cl-tag">Caso · Evaluación de Proyectos 2026</div>
+        <div class="cl-name">Héctor Pereyra</div>
+        <div class="cl-sub">Logística · Depósito · Villa Ballester · +15 años</div>
+      </div>
+    </div>
+    <div class="cierre-right">
+      <div>
+        <div class="cr-h">Evaluación<br>de Proyectos</div>
+        <div class="cr-inst">Instituto Leonardo Murialdo · 7mo Informática · 2026<br>Prof. Pedaci, Lourdes · Primera presentación</div>
+        <div class="team-row" style="margin-bottom:1.5rem">
+          <span class="member"><span>01</span>Di Menna, Máximo</span>
+          <span class="member"><span>02</span>Ippolito, Gonzalo</span>
+          <span class="member"><span>03</span>Loureiro, Valentín</span>
+          <span class="member"><span>04</span>Pereyra, Tomás</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- NAVEGACION FLECHAS -->
+<div id="slide-nav" style="position:fixed;bottom:2rem;right:2rem;z-index:300;display:flex;align-items:center;gap:0.5rem">
+  <span id="slide-counter" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(26,107,255,0.6);letter-spacing:0.08em;margin-right:0.25rem"></span>
+  <button onclick="navigate(-1)" style="width:40px;height:40px;border-radius:50%;background:rgba(8,8,16,0.9);border:0.5px solid #22304A;color:#E8E4DC;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.12s" onmouseover="this.style.borderColor='#1A6BFF';this.style.color='#1A6BFF'" onmouseout="this.style.borderColor='#22304A';this.style.color='#E8E4DC'">&#8592;</button>
+  <button onclick="navigate(1)" style="width:40px;height:40px;border-radius:50%;background:rgba(8,8,16,0.9);border:0.5px solid #22304A;color:#E8E4DC;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.12s" onmouseover="this.style.borderColor='#1A6BFF';this.style.color='#1A6BFF'" onmouseout="this.style.borderColor='#22304A';this.style.color='#E8E4DC'">&#8594;</button>
+</div>
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+function updateCounter(){
+  document.getElementById('slide-counter').textContent = (current+1)+' / '+slides.length;
+}
+function navigate(dir){
+  const next = current + dir;
+  if(next < 0 || next >= slides.length) return;
+  current = next;
+  slides[current].scrollIntoView({behavior:'smooth'});
+  updateCounter();
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+});
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ current = slides.indexOf(e.target); updateCounter(); }});
+}, {threshold:0.5});
+slides.forEach(s => observer.observe(s));
+updateCounter();
+</script>
+
+</body>
+</html>
